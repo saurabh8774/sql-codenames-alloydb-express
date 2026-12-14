@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SQL Codenames: GCP Databases Edition — 4-Min Narrated Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; background: radial-gradient(ellipse at 50% -10%, #102542 0%, #070b14 60%);
+    color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 28px 20px 56px;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+    background: rgba(6, 182, 212, 0.14); border: 1px solid rgba(34, 211, 238, 0.4);
+    color: #67e8f9; font-size: 11px; font-weight: 800; font-family: ui-monospace, monospace;
+  }
+  h1 { font-size: 26px; font-weight: 900; margin-top: 6px; letter-spacing: -0.02em; }
+  .sub { color: #94a3b8; font-size: 13px; margin-top: 4px; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn {
+    text-decoration: none; padding: 9px 16px; border-radius: 10px; font-size: 13px; font-weight: 800;
+    display: inline-flex; align-items: center; gap: 6px; transition: filter 0.15s;
+  }
+  .btn:hover { filter: brightness(1.12); }
+  .btn-primary { background: linear-gradient(90deg, #06b6d4, #10b981); color: #050811; }
+  .btn-ghost { background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; color: #e2e8f0; }
+  .player-box {
+    border-radius: 18px; overflow: hidden; border: 1.5px solid rgba(56, 189, 248, 0.4);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65); background: #000;
+  }
+  video { width: 100%; display: block; aspect-ratio: 16 / 9; background: #000; }
+  .chapters {
+    margin-top: 22px; background: rgba(15, 23, 42, 0.85); border: 1px solid #1e293b;
+    border-radius: 16px; padding: 18px 20px;
+  }
+  .chapters h2 { font-size: 14px; font-weight: 800; color: #67e8f9; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 12px; }
+  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+  .cbtn {
+    text-align: left; cursor: pointer; background: rgba(2, 6, 23, 0.75); border: 1px solid #334155;
+    border-radius: 10px; padding: 10px 12px; color: #e2e8f0; transition: border-color 0.15s, background 0.15s;
+  }
+  .cbtn:hover { border-color: #22d3ee; background: rgba(6, 182, 212, 0.12); }
+  .ctime { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 800; color: #38bdf8; }
+  .ctitle { font-size: 13px; font-weight: 700; margin-top: 3px; color: #f8fafc; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="pill">ALLOYDB EXPRESS (PG 18.4) · 1080p NARRATED DEMO · CATEGORY 1: AI SEARCH</span>
+        <h1>SQL Codenames: GCP Databases Edition — 4-Min Demo</h1>
+        <div class="sub">What we built · Game Rules &amp; How to Play · Live Demo across all 4 Tabs · Architecture Comparison vs. Other Databases</div>
+      </div>
+      <div class="btns">
+        <a class="btn btn-primary" href="/demo_video/sql_codenames_4min_demo.mp4" download>⬇ Download MP4</a>
+        <a class="btn btn-ghost" href="/demo_video/sql_codenames_4min_demo_transcript.txt" target="_blank">📄 Transcript</a>
+        <a class="btn btn-ghost" href="/">🎮 Open Live App</a>
+      </div>
+    </div>
+
+    <div class="player-box">
+      <video id="vid" controls playsinline preload="metadata" src="/demo_video/sql_codenames_4min_demo.mp4"></video>
+    </div>
+
+    <div class="chapters">
+      <h2>Jump to Chapter</h2>
+      <div id="cgrid" class="cgrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const CHAPTERS = [
+      { t: 0, label: '00:00', title: '1. What We Built — 1,016 GCP DB Cards on AlloyDB Express' },
+      { t: 22.8, label: '00:23', title: '2. Game Rules & How to Play (Why Cards Flip)' },
+      { t: 48.5, label: '00:49', title: '3. Live Demo — Tab 1: Solo Arena (BM25 vs ScaNN vs Hybrid)' },
+      { t: 74.4, label: '01:14', title: '4. Smart-Batched ai.if() Assassin Radar & Live SQL Drawer' },
+      { t: 96.0, label: '01:36', title: '5. Live Demo — Tab 2: 2-Player GCP Database Picker' },
+      { t: 120.0, label: '02:00', title: '6. Live 2-Player Match, Miss Debrief, Peek Colors & Ping' },
+      { t: 149.1, label: '02:29', title: '7. Live Demo — Tab 3: 5-Engine Showdown & Leaderboard' },
+      { t: 174.4, label: '02:54', title: '8. Live Demo — Tab 4: 1,016-Card GCP DB ScaNN Lab' },
+      { t: 196.4, label: '03:16', title: '9. Architecture Comparison vs. Other Databases' },
+      { t: 230.3, label: '03:50', title: '10. Closing Recap — One Database, Five Search Engines' },
+    ];
+    const vid = document.getElementById('vid');
+    const grid = document.getElementById('cgrid');
+    CHAPTERS.forEach((c) => {
+      const btn = document.createElement('button');
+      btn.className = 'cbtn';
+      btn.innerHTML = `<div class="ctime">${c.label}</div><div class="ctitle">${c.title}</div>`;
+      btn.onclick = () => { vid.currentTime = c.t; vid.play(); };
+      grid.appendChild(btn);
+    });
+  </script>
+</body>
+</html>

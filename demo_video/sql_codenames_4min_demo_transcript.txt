@@ -1,0 +1,33 @@
+SQL Codenames: GCP Databases Edition (AlloyDB Express) — 4-Min Demo Transcript
+Voice: Vertex AI Gemini 3.8 Flash TTS (Charon) + Ducked Lyria 2 Instrumental Bed + Tactile UI SFX
+====================================================================================
+
+[00:00] What We Built — SQL Codenames on AlloyDB Express
+Meet SQL Codenames: GCP Databases Edition—a playable AI Search Arena built entirely on one Google Cloud AlloyDB Express PostgreSQL 18.4 database. Under the hood sit 1,016 pure cards across all eight GCP Databases, 768-dimensional embeddings, and five native SQL search engines.
+
+[00:22] Game Rules & How to Play
+Here is how the game works. Twenty-five cards hide secret team colors assigned at match start: nine Red, eight Blue, seven Neutral, and one Black Assassin. On each turn, a Spymaster gives a clue and a count. Clicking any card flips it to reveal its secret owner: your color earns points and keeps your turn alive, Neutral or opponent cards end your turn, and touching the Assassin loses instantly.
+
+[00:48] Live Demo — Tab 1: Solo Arena & Semantic Heatmap
+Let's jump into Tab 1, Solo Arena, on the AlloyDB Express board. Give the clue 'Lakehouse analytics' for two cards. Keyword-only BM25 scores only one hit because 'Iceberg' never repeats those words. Flip to ScaNN Vector Search or Filtered Hybrid RRF, and the live heatmap and 2D PCA Semantic Vector Radar lock straight onto both Iceberg and Columnar.
+
+[01:14] Smart-Batched ai.if() Assassin Radar & Live SQL
+What about dangerous clues? Testing 'Slow unindexed query' fires our Assassin Radar powered by PostgreSQL 18 Smart Batching—evaluating ai.if() via Custom Scan AIFunctionApply to flag Full Table Scan before you click. Expand the live SQL drawer anytime to inspect the exact query and EXPLAIN plan.
+
+[01:35] Live Demo — Tab 2: 2-Player GCP Database Picker
+Now switch to Tab 2, Two-Player Versus. Before every match, players choose one to eight specific Google Cloud Databases—like AlloyDB, Cloud Spanner, and BigQuery, or all eight at once. AlloyDB Express runs a stratified vector query to deal a balanced 54-card deck: 25 live on the board plus 29 fresh reserve cards for zero-repeat Round 2.
+
+[02:00] Live 2-Player Gameplay, Miss Debrief & Power-Ups
+Our AlloyDB AI Spymaster automatically crafts a laser-specific clue using contrastive pgvector pairs. Click cards for instant zero-millisecond optimistic flips backed by a single ACID PL/pgSQL transaction. Hit your color for streak points, or if a related-sounding card hides a rival or Neutral owner, our Miss Debrief explains why your turn ended—and Peek Hidden Colors plus ScaNN Radar Ping make live demos effortless.
+
+[02:29] Live Demo — Tab 3: 5-Engine AI Search Showdown
+Next, Tab 3, the 5-Engine Showdown. One click fires the exact same clue simultaneously against BM25, RUM, ScaNN, Filtered Hybrid RRF, and Hybrid plus Smart-Batched ai.rank(). Watch lexical engines miss conceptual links while ScaNN, Hybrid, and Gemini in-SQL reranking nail two out of two—logging every run into our persistent Postgres leaderboard.
+
+[02:54] Live Demo — Tab 4: 1,016-Card GCP DB ScaNN Lab
+Tab 4 is the full 1,016-card GCP Databases ScaNN Lab. Filter by any Google Cloud Database, exclude active board cards with a SQL subquery, and inspect real EXPLAIN ANALYZE output proving native ScaNN Vector Index Scans, BM25 Index Scans, and RUM Index Scans executing in milliseconds.
+
+[03:16] How AlloyDB Express Compares to Other Databases
+Why build this on AlloyDB Express instead of stitching databases together? Standalone vector stores like Pinecone or Qdrant lack ACID game state, SQL joins, and BM25. Elasticsearch adds a separate cluster to sync with zero relational transactions. Vanilla pgvector lacks Google ScaNN speed and in-SQL Gemini Smart Batching, while warehouses like BigQuery or Snowflake optimize batch analytics rather than millisecond OLTP moves. AlloyDB Express unifies every single engine in one Postgres database.
+
+[03:50] One PostgreSQL 18 Engine — Zero Search Silos
+From live ACID gameplay and 1,016 GCP Database vectors to ScaNN, BM25, RUM, Hybrid RRF, and Smart-Batched Gemini inside SQL—SQL Codenames proves AlloyDB Express delivers full-stack AI Search over zero-VPC Data API, ready to scale to Production HA. One database. Five search engines. Zero silos.

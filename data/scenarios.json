@@ -1,0 +1,164 @@
+{
+  "alloydb_express": {
+    "id": "alloydb_express",
+    "name": "AlloyDB Express",
+    "badge": "ScaNN vs. Blind BM25",
+    "tagline": "AlloyDB Express AI & Iceberg features (Red) vs. Cloud Spanner core (Blue) \u2014 dodge the FULL TABLE SCAN Assassin!",
+    "suggested_clues": [
+      {
+        "clue": "Lakehouse analytics",
+        "count": 2,
+        "why": "BM25 hits 1/2 (misses ICEBERG), RUM hits 0/2, while ScaNN & Hybrid nail ICEBERG + COLUMNAR!"
+      },
+      {
+        "clue": "Semantic search",
+        "count": 3,
+        "why": "Showcases ScaNN + Hybrid + ai.rank() uniting SCANN, PGVECTOR, AI.RANK, BM25 & RUM!"
+      },
+      {
+        "clue": "Slow unindexed query",
+        "count": 2,
+        "why": "Triggers Assassin Radar! Smart-Batched ai.if() immediately flags FULL TABLE SCAN!"
+      }
+    ],
+    "red": [
+      "SCANN",
+      "COLUMNAR",
+      "ICEBERG",
+      "PGVECTOR",
+      "AI.RANK",
+      "AI.IF",
+      "BM25",
+      "RUM",
+      "SMART BATCH"
+    ],
+    "blue": [
+      "TRUETIME",
+      "INTERLEAVED",
+      "MULTI-REGION",
+      "SPANNER GRAPH",
+      "GQL",
+      "PAXOS",
+      "SPLIT",
+      "WITNESS NODE"
+    ],
+    "neutral": [
+      "POSTGRES",
+      "WAL",
+      "MVCC",
+      "VACUUM",
+      "B-TREE INDEX",
+      "CHECKPOINT",
+      "READ POOL"
+    ],
+    "assassin": "FULL TABLE SCAN"
+  },
+  "spanner_vs_bigquery": {
+    "id": "spanner_vs_bigquery",
+    "name": "Spanner vs. BigQuery",
+    "badge": "OLTP Consensus vs. OLAP",
+    "tagline": "Global Spanner operational scale (Red) vs. Serverless BigQuery analytics (Blue) \u2014 dodge the SPLIT BRAIN Assassin!",
+    "suggested_clues": [
+      {
+        "clue": "Global consistency",
+        "count": 3,
+        "why": "Pure conceptual clue uniting SPANNER, ATOMIC CLOCK, SERIALIZABLE & ACTIVE-ACTIVE via ScaNN!"
+      },
+      {
+        "clue": "Non-blocking read",
+        "count": 2,
+        "why": "Multi-word phrase highlighting RUM & Hybrid RRF on LOCK-FREE READ + STALE READ!"
+      },
+      {
+        "clue": "Network partition failure",
+        "count": 2,
+        "why": "Assassin Radar test! Watch Smart-Batched ai.if() scream red alert on SPLIT BRAIN!"
+      }
+    ],
+    "red": [
+      "SPANNER",
+      "ATOMIC CLOCK",
+      "FIVE NINES",
+      "SERIALIZABLE",
+      "CHANGE STREAM",
+      "ACTIVE-ACTIVE",
+      "STALE READ",
+      "LOCK-FREE READ",
+      "COMMIT TIMESTAMP"
+    ],
+    "blue": [
+      "BIGQUERY",
+      "DREMEL",
+      "CAPACITOR",
+      "SLOTS",
+      "BQML",
+      "BIGFRAMES",
+      "BI ENGINE",
+      "BIGLAKE"
+    ],
+    "neutral": [
+      "DATASTREAM",
+      "DATAFLOW",
+      "PUBSUB",
+      "PARQUET",
+      "DMS",
+      "CLOUD STORAGE",
+      "LOOKER BI"
+    ],
+    "assassin": "SPLIT BRAIN"
+  },
+  "multimodel_datacloud": {
+    "id": "multimodel_datacloud",
+    "name": "Multi-Model Data Cloud",
+    "badge": "NoSQL, Cache & Relational",
+    "tagline": "Firestore, Bigtable & Memorystore (Red) vs. Cloud SQL & DMS (Blue) \u2014 never touch the DROP TABLE Assassin!",
+    "suggested_clues": [
+      {
+        "clue": "In-memory cache",
+        "count": 3,
+        "why": "Hybrid RRF + BM25 + ScaNN unite MEMORYSTORE, VALKEY & REDIS cleanly!"
+      },
+      {
+        "clue": "High-throughput NoSQL",
+        "count": 3,
+        "why": "Conceptual ScaNN clue lighting up BIGTABLE, WIDE COLUMN, LSM TREE & FIRESTORE!"
+      },
+      {
+        "clue": "Accidental wipe",
+        "count": 2,
+        "why": "Danger test! Assassin Radar immediately catches DROP TABLE before you lose!"
+      }
+    ],
+    "red": [
+      "FIRESTORE",
+      "BIGTABLE",
+      "MEMORYSTORE",
+      "VALKEY",
+      "REDIS",
+      "MONGO COMPAT",
+      "WIDE COLUMN",
+      "LSM TREE",
+      "BLOOM FILTER"
+    ],
+    "blue": [
+      "CLOUD SQL",
+      "ALLOYDB OMNI",
+      "DMS",
+      "MYSQL",
+      "SQL SERVER",
+      "READ REPLICA",
+      "FAILOVER",
+      "AUTH PROXY"
+    ],
+    "neutral": [
+      "ALLOYDB",
+      "DATA API",
+      "PITR",
+      "CMEK ENCRYPT",
+      "IAM LOGIN",
+      "BACKUP VAULT",
+      "DATA CACHE"
+    ],
+    "assassin": "DROP TABLE"
+  }
+}

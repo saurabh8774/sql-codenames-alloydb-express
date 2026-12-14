@@ -1,0 +1,23 @@
+# Secrets & local environment files (NEVER commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+*adc*.json
+
+# Python & Node artifacts
+.venv/
+backend/.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Generated caches & logs
+data/embeddings_cache.json
+*.log
+.DS_Store
